@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sítio Queiroz Pierre - Restaurante & Lazer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            display: flex;
+            min-height: 100vh;
+            background-color: #f4f6f4;
+            color: #2b2b2b;
+            line-height: 1.6;
+        }
+
+        /* ================= MENU LATERAL ================= */
+        .sidebar {
+            width: 260px;
+            background-color: #1f3a2e;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            padding: 25px 20px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            flex-shrink: 0;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 1.4rem;
+            color: #ffffff;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding-bottom: 15px;
+        }
+
+        .sidebar nav {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .sidebar nav a {
+            color: #e2ede8;
+            text-decoration: none;
+            padding: 12px 15px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .sidebar nav a:hover {
+            background-color: #2e5443;
+            color: #ffffff;
+        }
+
+        /* ================= CONTEÚDO PRINCIPAL ================= */
+        .main-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        /* Fachada / Banner Inicial */
+        .fachada {
+            background: linear-gradient(135deg, #27493a, #3b6e57);
+            color: #ffffff;
+            padding: 60px 30px;
+            text-align: center;
+        }
+
+        .fachada .tag {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.15);
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+        }
+
+        .fachada h1 {
+            font-size: 2.4rem;
+            margin-bottom: 12px;
+        }
+
+        .fachada p {
+            max-width: 650px;
+            margin: 0 auto 24px auto;
+            font-size: 1.05rem;
+            color: #eaf3ef;
+        }
+
+        .btn-destaque {
+            display: inline-block;
+            background-color: #d9822b;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px 26px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-destaque:hover {
+            background-color: #bf6e1f;
+        }
+
+        /* Seções Gerais */
+        .container {
+            max-width: 960px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 35px 25px;
+        }
+
+        section {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 28px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        section h2 {
+            color: #1f3a2e;
+            font-size: 1.6rem;
+            margin-bottom: 16px;
+            border-left: 5px solid #d9822b;
+            padding-left: 12px;
+        }
+
+        /* Grid de Produtos / Serviços e Diferenciais */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+            margin-top: 15px;
+        }
+
+        .card {
+            background-color: #f9fbf9;
+            border: 1px solid #e1e8e3;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .card h3 {
+            color: #1f3a2e;
+            margin-bottom: 8px;
+            font-size: 1.15rem;
+        }
+
+        .lista-diferenciais {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+        }
+
+        .lista-diferenciais li {
+            background-color: #f0f5f2;
+            padding: 12px 15px;
+            border-radius: 8px;
+            font-weight: 500;
+            color: #1f3a2e;
+        }
+
+        /* Galeria (espaço para fotos do restaurante) */
+        .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .galeria-item {
+            background-color: #e6ede8;
+            border-radius: 8px;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .galeria-item img {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .galeria-item p {
+            padding: 10px;
+            font-size: 0.9rem;
+            color: #333;
+        }
+
+        /* ================= FORMULÁRIO DE AGENDAMENTO ================= */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 18px;
+        }
+
+        .campo {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 16px;
+        }
+
+        .campo label, .grupo-titulo {
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #1f3a2e;
+        }
+
+        .campo input[type="text"],
+        .campo input[type="email"],
+        .campo input[type="date"],
+        .campo select,
+        .campo textarea {
+            padding: 10px 12px;
+            border: 1px solid #c8d3cc;
+            border-radius: 8px;
+            font-size: 1rem;
+            width: 100%;
+        }
+
+        .campo input:focus,
+        .campo select:focus,
+        .campo textarea:focus {
+            outline: none;
+            border-color: #27493a;
+        }
+
+        .opcoes-radio {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            padding: 10px 0;
+        }
+
+        .opcoes-radio label {
+            font-weight: normal;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .campo-check {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 15px 0;
+        }
+
+        .botoes-form {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        button[type="submit"] {
+            background-color: #1f3a2e;
+            color: #ffffff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #2e5443;
+        }
+
+        button[type="reset"] {
+            background-color: #e0e5e2;
+            color: #333333;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        button[type="reset"]:hover {
+            background-color: #cfd6d2;
+        }
+
+        /* ================= CONTATO E REDES SOCIAIS ================= */
+        .redes-sociais {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .btn-rede {
+            display: inline-block;
+            padding: 10px 18px;
+            background-color: #27493a;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: opacity 0.2s ease;
+        }
+
+        .btn-rede:hover {
+            opacity: 0.85;
+        }
+
+        /* ================= RODAPÉ ================= */
+        footer {
+            background-color: #182c23;
+            color: #d6e2dc;
+            text-align: center;
+            padding: 25px 20px;
+            font-size: 0.9rem;
+            margin-top: auto;
+        }
+
+        footer p {
+            margin-bottom: 6px;
+        }
+
+        /* ================= RESPONSIVIDADE (CELULAR) ================= */
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: static;
+                padding: 15px;
+            }
+
+            .sidebar h2 {
+                margin-bottom: 12px;
+                padding-bottom: 10px;
+                font-size: 1.25rem;
+            }
+
+            .sidebar nav {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 8px;
+            }
+
+            .sidebar nav a {
+                padding: 8px 12px;
+                font-size: 0.9rem;
+                background-color: rgba(255, 255, 255, 0.08);
+            }
+
+            .fachada {
+                padding: 40px 20px;
+            }
+
+            .fachada h1 {
+                font-size: 1.8rem;
+            }
+
+            .container {
+                padding: 20px 15px;
+            }
+
+            section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MENU LATERAL -->
+    <aside class="sidebar">
+        <h2>Sítio Queiroz Pierre</h2>
+        <nav>
+            <a href="#inicio">Início</a>
+            <a href="#sobre">Sobre a Empresa</a>
+            <a href="#produtos">Cardápio & Serviços</a>
+            <a href="#diferenciais">Diferenciais & Galeria</a>
+            <a href="#agendamento">Agendamento</a>
+            <a href="#contato">Contato & Redes</a>
+        </nav>
+    </aside>
+
+    
+    <div class="main-wrapper">
+
+      
+        <header class="fachada" id="inicio">
+            <span class="tag">Restaurante Regional & Espaço Rural</span>
+            <h1>Sítio Queiroz Pierre</h1>
+            <p>Culinária típica regional, ambiente familiar arborizado e atendimento acolhedor para tornar seu almoço ou evento inesquecível.</p>
+            <a href="#agendamento" class="btn-destaque">Agendar Visita</a>
+        </header>
+
+        <main class="container">
+
+           
+            <section id="sobre">
+                <h2>Sobre o Sítio Queiroz Pierre</h2>
+                <p>
+                    O <strong>Sítio Queiroz Pierre</strong> é um empreendimento local dedicado à gastronomia regional e ao lazer em contato com a natureza. Nosso espaço foi pensado para receber famílias, grupos de amigos e visitantes que buscam boa comida caseira, tranquilidade e hospitalidade.
+                </p>
+            </section>
+
+            <!-- PRODUTOS OU SERVIÇOS -->
+            <section id="produtos">
+                <h2>Cardápio & Serviços</h2>
+                <div class="grid-cards">
+                    <div class="card">
+                        <h3>Almoço Regional</h3>
+                        <p>Pratos típicos preparados na hora, com carnes selecionadas, baião de dois, acompanhamentos caseiros e sucos naturais.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Reserva de Mesas</h3>
+                        <p>Agendamento antecipado por turno (manhã ou tarde) para garantir conforto e agilidade no atendimento.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Confraternizações</h3>
+                        <p>Espaço amplo disponível para aniversários, encontros familiares e pequenos eventos mediante reserva prévia.</p>
+                    </div>
+                </div>
+            </section>
+
+          
+            <section id="diferenciais">
+                <h2>Diferenciais & Galeria</h2>
+                <ul class="lista-diferenciais">
+                    <li>Ambiente familiar e arborizado</li>
+                    <li>Comida regional feita na hora</li>
+                    <li>Agendamento prático por horário</li>
+                    <li>Estacionamento amplo no local</li>
+                </ul>
+
+                
+                <div class="galeria-grid">
+                    <div class="galeria-item">
+                       
+                        <img src="Foto_Restaurante.jpg" alt="Fachada do Sítio Queiroz Pierre">
+                        <p>Fachada e área verde do sítio</p>
+                    </div>
+                    <div class="galeria-item">
+                        <img src="comida.jpg" alt="Pratos típicos do restaurante">
+                        <p>Pratos típicos da culinária regional</p>
+                    </div>
+                    <div class="galeria-item">
+                        <img src="local.jpg" alt="Área de convivência">
+                        <p>Espaço de lazer e convivência</p>
+                    </div>
+                </div>
+            </section>
+
+            
+            <section id="agendamento">
+                <h2>Agende sua Visita</h2>
+                <form action="#" method="post">
+                    <div class="form-grid">
+                        <div class="campo">
+                            <label for="nome">Nome completo:</label>
+                            <input type="text" id="nome" name="nome" placeholder="Digite seu nome completo" required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="email">E-mail:</label>
+                            <input type="email" id="email" name="email" placeholder="seuemail@exemplo.com" required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="cadastro">Data de cadastro:</label>
+                            <input type="date" id="cadastro" name="cadastro">
+                        </div>
+
+                        <div class="campo">
+                            <label for="agendamento-data">Dia agendado:</label>
+                            <input type="date" id="agendamento-data" name="dia_agendado" required>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="campo">
+                            <span class="grupo-titulo">Escolha o turno do seu agendamento:</span>
+                            <div class="opcoes-radio">
+                                <label for="m">
+                                    <input type="radio" id="m" name="turno" value="manha" required>
+                                    Manhã
+                                </label>
+                                <label for="t">
+                                    <input type="radio" id="t" name="turno" value="tarde">
+                                    Tarde
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="campo">
+                            <label for="horario">Escolha seu horário:</label>
+                            <select id="horario" name="horario" required>
+                                <option value="">Escolha...</option>
+                                <option value="10:00">10:00</option>
+                                <option value="11:00">11:00</option>
+                                <option value="12:00">12:00</option>
+                                <option value="13:00">13:00</option>
+                                <option value="14:00">14:00</option>
+                                <option value="15:00">15:00</option>
+                                <option value="16:00">16:00</option>
+                                <option value="17:00">17:00</option>
+                                <option value="18:00">18:00</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="campo">
+                        <label for="observacoes">Observações (quantidade de pessoas, pedidos especiais):</label>
+                        <textarea id="observacoes" name="observacoes" maxlength="200" rows="4" placeholder="Escreva aqui alguma observação..."></textarea>
+                        <small>Limite de 200 caracteres.</small>
+                    </div>
+
+                    <div class="campo-check">
+                        <input type="checkbox" id="termos" name="termos" value="aceito" checked required>
+                        <label for="termos">Aceito todos os termos de agendamento</label>
+                    </div>
+
+                    <div class="botoes-form">
+                        <button type="submit">Cadastrar Agendamento</button>
+                        <button type="reset">Limpar</button>
+                    </div>
+                </form>
+            </section>
+
+  
+            <section id="contato">
+                <h2>Contato & Redes Sociais</h2>
+                <p>Acompanhe novidades, cardápio do dia e horários de funcionamento pelas nossas redes oficiais:</p>
+
+              
+                <div class="redes-sociais">
+                    <a href="https://www.instagram.com/sitioqueiroz_pierre?avpt=eDg1dG5venQ0bXR0" target="_blank" rel="noopener noreferrer" class="btn-rede">Instagram</a>
+                   
+                   
+                </div>
+            </section>
+
+        </main>
+
+        <footer>
+            <p><strong>Sítio Queiroz Pierre</strong> — Todos os direitos reservados.</p>
+            <p>Hospedado via GitHub Pages | <strong>Feito por Fagner, Darcio :), Roberta, Lucas, Kayke.</strong></p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
